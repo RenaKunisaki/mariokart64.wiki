@@ -6,6 +6,7 @@ The code that processes these commands can be found at `0x802A9B74` in RAM (US v
 
 ## `0x00` through `0x14`: Set segment pointers
 Not used in any track.
+
 Output F3DEX commands:
 ```
 BC000002 80000040 //SetSegPtr
@@ -15,14 +16,17 @@ BC000002 80000040 //SetSegPtr
 
 ## `0x15`
 Turn something on/off. Used in Block Fort.
+
 Ouptput: `FC121824 FF33FFFF //Set Combine`
 
 ## `0x16`
 Likely opposite of `0x15`.
+
 Output: `FC127E24 FFFFF3F9 //Set Combine`
 
 ## `0x17`: Disable textures?
 Used in Block Fort.
+
 Output: `FCFFFFFF FFFE793C //Set Combine`
 
 ## `0x18`: Disable Transparency
@@ -127,6 +131,7 @@ Output: `BB000001 FFFFFFFF //unknown`
 
 ## `0x27`: Begin display list alternate?
 Output: `BB000001 00010001 //unknown`
+
 Used by some objects such as the hat in Mario Raceway; possibly for untextured objects.
 While there is only ever one `0x26` command per display list, some lists have multiple `0x27` commands.
 
@@ -167,12 +172,14 @@ Output: `8000000 00000000 //EndList`
 
 ## `0x2B`: CallList
 Calls a display list in segment 7. Parameter is a single `uint16_t` (low byte first).
+
 Output: `06000000 (07000000 | (param * 8)); //CallDlist`
 
 ## `0x2C`: see `0x1A`
 
 ## `0x2D`
 Not used in any track.
+
 Output: `BE000000 00000140 //Cull DL`
 
 ## `0x2E, 0x2F, 0x30`: ???
@@ -193,22 +200,27 @@ Output[1] = 0x04000000 | (param * 16);
 
 ## `0x53`
 Not used in any track.
+
 Output: `FCFFFFFF FFFCF279 //SetCombine`
 
 ## `0x54`: Disable Transparency
 Not used in any track. XXX investigate if this does anything else.
+
 Output: `B900031D 00442D58 //Set Other Mode L`
 
 ## `0x55`: probably Enable Transparency
 Not used in any track.
+
 Output: `B900031D 00404DD8 //Set Other Mode L`
 
 ## `0x56`: Enable Backface Culling
 Not used in any track. Prevents the rear of polygons from being drawn.
+
 Output: `B7000000 00002000 //Set Geometry Mode`
 
 ## `0x57`: Disable Backface Culling
 Only used for a billboard in Frappe Snowland. Allows polygons to be drawn from either side.
+
 Output: `B6000000 00002000 //Clear Geometry Mode`
 
 ## `0x58`: Draw 2 Triangles
