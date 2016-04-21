@@ -1,6 +1,6 @@
 These are all known instructions interpreted by the [[F3DEX]] program. Many are not well understood. Much of this information is accumulated from various sources over the years. These names are probably not what most other sources use either.
 
-Every instruction is 8 bytes; the first specifying the instruction itself, and the others being used/ignored depending on the instruction. Every instruction must be at an 8-byte-aligned RAM address.
+Every instruction (except `0xE4`) is 8 bytes; the first specifying the instruction itself, and the others being used/ignored depending on the instruction. Every instruction must be at an 8-byte-aligned RAM address.
 
 ##`0x00`: NOP: does nothing.
 
@@ -231,6 +231,7 @@ struct f3dex_setcombine {
 	uint8_t  muxs1[4];   //probably only 3 bytes after 1 unsued.
 };
 ```
+No idea what this does.
 
 ## `0xFD`: SetTextureLoc: Set RSP address to load texture from
 ```C
