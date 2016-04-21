@@ -2,6 +2,7 @@ Mario Kart's levels are stored as several files, most compressed with [[MIO0]]. 
 
 # Track Order
 The tracks' internal order is:
+
 | ID   | Track              | ID   | Track               |
 | ---- | ------------------ | ---- | ------------------- |
 | 0x00 | Mario Raceway      | 0x0A | Toad's Turnpike     |
