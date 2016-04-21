@@ -43,7 +43,7 @@ Some tracks have more than two paths:
   * The fourth, which follows the main route but takes the shortcut across the sandbar (to the right of the 3 ramps); all points have `unknown = 7`
   * No path goes through the tunnel
 * Yoshi Valley has four, defining various routes
-	* THe extra paths' `unknown` values are 4 and 7 for all points
+	* The extra paths' `unknown` values are 4 and 7 for all points
 * Kalimari Desert has a path for the train to follow
   * The train tunnel shortcut suggests that the game might also consider this path a valid route for the race?
 * DK's Jungle Parkway has a path for the boat to follow
