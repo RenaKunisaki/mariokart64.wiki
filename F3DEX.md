@@ -29,7 +29,14 @@ F3DEX code supports a limited form of subroutine, analogous to OpenGL display li
 The F3DEX vertex cache is 32 entries (compared to Fast3D's 16). All drawing operations that use vertices read them from this cache.
 
 ## Memory Segmentation
-F3DEX code rarely addresses memory directly. Instead, it uses indices into a segment table. These indices are 32-bit values, in which the highest byte specifies which segment, and the other three bytes are a byte offset into that segment.
+F3DEX code rarely addresses memory directly. Instead, it uses indices into a segment table. These indices are 32-bit values, in which the highest byte specifies which segment, and the other three bytes are a byte offset into that segment:
+```C
+struct rsp_ptr {
+	uint8_t segment;
+	uint32_t offset : 24;
+};
+```
+
 This design allows for quick remapping of memory regions. The main CPU need only change the pointer in the segment table to remap a segment. This can be used e.g. for mass texture animation (by remapping the texture segment every frame).
 Every segment has a fixed size of 24 megabytes, since that's the largest offset that can fit into the low 3 bytes of the pointer. Since the N64 has only 4 to 8MB of RAM, the segments will inevitably overlap. Aside from this limit, there's no "end" to a segment.
 Most games use each segment for a particular purpose. Mario Kart is no exception; technically, any track resource can be loaded into any segment, but all existing tracks use the same layout:
@@ -52,3 +59,5 @@ Most games use each segment for a particular purpose. Mario Kart is no exception
 | 0x0D | Related to 2D graphics such as trees, HUD, and sky. |
 | 0x0E | Mapped to `0x00000000`. |
 | 0x0F | Used for temporary storage while loading from ROM. During play, points to the processed surface map data, but isn't used. |
+
+(Note, physical RAM is at addresses `0x00000000` - `0x007FFFFF`. Mario Kart, like most games, accesses it through a cached mirror at `0x80000000` - `0x807FFFFF`; however, the RSP doesn't use this cache.)
