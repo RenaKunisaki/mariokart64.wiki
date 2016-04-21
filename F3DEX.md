@@ -61,3 +61,5 @@ Most games use each segment for a particular purpose. Mario Kart is no exception
 | 0x0F | Used for temporary storage while loading from ROM. During play, points to the processed surface map data, but isn't used. |
 
 (Note, physical RAM is at addresses `0x00000000` - `0x007FFFFF`. Mario Kart, like most games, accesses it through a cached mirror at `0x80000000` - `0x807FFFFF`; however, the RSP doesn't use this cache.)
+
+The segment pointer table is at `0x80150258` in RAM.

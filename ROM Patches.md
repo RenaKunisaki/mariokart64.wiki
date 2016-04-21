@@ -22,3 +22,5 @@ To make the heap occupy the Expansion Pak region, change the following ROM addre
 * `0x113FCE = 0x00` (normally `0xDF`)
 
 This allows 4 megabytes (or slightly more, depending how much empty space is at the end of RAM) for textures, display lists, objects, etc. (However, menus will still use the old heap.)
+
+XXX find the address of `heap_ptr` variable
