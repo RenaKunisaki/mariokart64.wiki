@@ -121,7 +121,7 @@ struct mk64_surface_map_ram {
 		//has various unusual effects, making the polygon intangible or
 		//significantly reducing the gravity above it, probably depending on its Y
 		//position.
-	float    rotation; //normally ~-0.001. no idea what this actually is.
+	float    rotation; //normally about -0.001. no idea what this actually is.
 	float    height2; //changes Y position of all vertices (but not graphics or
 		//Lakitu drop position). Normally set to (track_height * -1) + about 6.
 };
