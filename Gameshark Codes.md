@@ -46,11 +46,11 @@ Press Z or C-Down during race start sequence to start the race early. Does not r
 81001784 2400
 ```
 Hold B and press L to advance one frame while the game is paused. Does not require Debug Mode enabled. (by Rena)
+(XXX some lines are probably unnecessary.)
 
 # Navigation/Physics
 ## Turn in Midair (player 1)
-`800F6A4F 0000`
-(by unknown)
+`800F6A4F 0000` This will interfere with some effects such as boost ramps and lightning. (by unknown)
 
 ## Quick Start
 ```
