@@ -1,3 +1,5 @@
+Tracks are rendered by calling [[F3DEX]] display lists at each frame.
+
 # Display List Table
 Each track has a table of RSP addresses pointing to the master display list for each section of the track. Each frame, the game calls the appropriate list based on the player's position and camera angle, and those lists call other lists to render everything that should be visible.
 
@@ -46,4 +48,5 @@ Several - probably all - tracks have a number of hardcoded display list addresse
 * 07:000160
 * 07:0008E8
 * 07:001140
+
 XXX determine order, find where these are called from, and find them for the other tracks.
