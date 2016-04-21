@@ -5,6 +5,7 @@ Some commands aren't used in any track, suggesting this format might be used by 
 The code that processes these commands can be found at `0x802A9B74` in RAM (US version). It uses the instruction as the index into a jump table at `0x802B9C94`. (If instruction is `0xFF`, it ends the loop; otherwise, if greater than `0x58`, it ignores the instruction.) Register `S0` points to the first instruction; `S0 + V1` points to the current instruction.
 
 ## `0x00` through `0x14`: Set segment pointers
+Not used in any track.
 Output F3DEX commands:
 ```
 BC000002 80000040 //SetSegPtr
@@ -14,17 +15,14 @@ BC000002 80000040 //SetSegPtr
 
 ## `0x15`
 Turn something on/off. Used in Block Fort.
-
 Ouptput: `FC121824 FF33FFFF //Set Combine`
 
 ## `0x16`
 Likely opposite of `0x15`.
-
-Output: `FC127E24 FFFFF3F9 //Set Combine
+Output: `FC127E24 FFFFF3F9 //Set Combine`
 
 ## `0x17`: Disable textures?
 Used in Block Fort.
-
 Output: `FCFFFFFF FFFE793C //Set Combine`
 
 ## `0x18`: Disable Transparency
@@ -35,7 +33,6 @@ Output: B900031D 00553078 //Set Other Mode L
 
 ## `0x1A` through `0x1F` and `0x2C`: Set Texture Info
 Parameters:
-
 ```C
 struct {
 	//byte 0
@@ -55,7 +52,6 @@ Instructions `0x1A, 0x1B, 0x1C, 0x2C` specify RGBA 5551 format; `0x1D, 0x1E, 0x1
 Instruction `0x2C` is only used in Moo Moo Farm and is not well understood.
 
 Output:
-
 ```C
 uint32_t ImgSize = 0, ImgType = 0, ImgFlag1 = 0, ImgFlag2 = 0, ImgFlag3 = 0;
 uint32_t ImgTypes[] = {0, 0, 0, 3, 3, 3, 0}; //0=RGBA, 3=IA
@@ -136,14 +132,12 @@ While there is only ever one `0x26` command per display list, some lists have mu
 
 ## `0x28`
 Not used in any track. Does something with vertices.
-
 Params:
 ```C
 struct {
 	uint8_t unknown[4]; //XXX investigate
 };
 ```
-
 Output: `040681FF 04050500 //LoadVtx`
 
 ## `0x29`: DrawTriangle
@@ -173,14 +167,12 @@ Output: `8000000 00000000 //EndList`
 
 ## `0x2B`: CallList
 Calls a display list in segment 7. Parameter is a single `uint16_t` (low byte first).
-
 Output: `06000000 (07000000 | (param * 8)); //CallDlist`
 
 ## `0x2C`: see `0x1A`
 
 ## `0x2D`
 Not used in any track.
-
 Output: `BE000000 00000140 //Cull DL`
 
 ## `0x2E, 0x2F, 0x30`: ???
@@ -201,27 +193,22 @@ Output[1] = 0x04000000 | (param * 16);
 
 ## `0x53`
 Not used in any track.
-
 Output: `FCFFFFFF FFFCF279 //SetCombine`
 
 ## `0x54`: Disable Transparency
 Not used in any track. XXX investigate if this does anything else.
-
 Output: `B900031D 00442D58 //Set Other Mode L`
 
 ## `0x55`: probably Enable Transparency
 Not used in any track.
-
 Output: `B900031D 00404DD8 //Set Other Mode L`
 
 ## `0x56`: Enable Backface Culling
 Not used in any track. Prevents the rear of polygons from being drawn.
-
 Output: `B7000000 00002000 //Set Geometry Mode`
 
 ## `0x57`: Disable Backface Culling
 Only used for a billboard in Frappe Snowland. Allows polygons to be drawn from either side.
-
 Output: `B6000000 00002000 //Clear Geometry Mode`
 
 ## `0x58`: Draw 2 Triangles
