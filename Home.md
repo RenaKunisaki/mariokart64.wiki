@@ -13,7 +13,7 @@ This wiki documents the inner workings of Mario Kart 64 and how to extract, rend
 ## Other useful tidbits
 * [[Battle Mode]]: some information about how this mode works.
 * [[Cup Order]]: how the tracks are ordered in-game.
-* [[Gameshark Codes]] and [[ROM Patches]]] that can be useful while hacking.
+* [[Gameshark Codes]] and [[ROM Patches]] that can be useful while hacking.
 * How the [[Sky]] color is defined.
 
 # Credits
