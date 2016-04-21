@@ -88,6 +88,8 @@ These set up various rendering parameters. More research is needed!
 ## `0xB9`: SetOtherModeL
 ## `0xBA`: SetOtherModeH
 ## `0xBB`: unknown
+Apppears at the beginning of several display lists.
+
 ## `0xBC`: SetSegPtr: Set RSP segment pointers
 ```C
 struct f3dex_setsegptr {
