@@ -72,7 +72,23 @@ The game follows these steps (not necessarily in this order) to load a track:
 If any error is encountered, the game just freezes.
 
 ## Vertex conversion
-XXX describe the vertex struct in ROM and what it's converted to.
+The vertices stored in the compressed MIO0 file are this 14-byte struct:
+
+```C
+struct mk64_vtx_packed {
+	int16_t  X, Y, Z, S, T;
+	uint8_t  R, G, B, A;
+};
+```
+
+But when copied to segment 4, they're converted to this 16-byte struct:
+```C
+struct mk64_vtx {
+	int16_t  X, Y, Z, S, T;
+	uint8_t  unknown[2];
+	uint8_t  R, G, B, A;
+};
+```
 
 
 # Textures
