@@ -33,7 +33,7 @@ Output: `FCFFFFFF FFFE793C //Set Combine`
 Output: `B900031D 00552078 //Set Other Mode L`
 
 ## `0x19`: Enable Transparency
-Output: B900031D 00553078 //Set Other Mode L
+Output: `B900031D 00553078 //Set Other Mode L`
 
 ## `0x1A` through `0x1F` and `0x2C`: Set Texture Info
 Parameters:
