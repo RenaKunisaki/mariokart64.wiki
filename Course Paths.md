@@ -38,10 +38,10 @@ The AI players follow these paths (XXX which ones?) automatically while off-scre
 Some tracks have more than two paths:
 * Koopa Troopa Beach has four:
   * The first one, whose purpose is unknown
-	* The second, which defines the main route
-	* The third, which follows the main route but goes left around the stone turtle; all points have `unknown = 0`
-	* The fourth, which follows the main route but takes the shortcut across the sandbar (to the right of the 3 ramps); all points have `unknown = 7`
-	* No path goes through the tunnel
+  * The second, which defines the main route
+  * The third, which follows the main route but goes left around the stone turtle; all points have `unknown = 0`
+  * The fourth, which follows the main route but takes the shortcut across the sandbar (to the right of the 3 ramps); all points have `unknown = 7`
+  * No path goes through the tunnel
 * Yoshi Valley has four, defining various routes
 	* THe extra paths' `unknown` values are 4 and 7 for all points
 * Kalimari Desert has a path for the train to follow
