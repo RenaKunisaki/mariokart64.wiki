@@ -95,13 +95,16 @@ The surface maps are parsed to create an array of 44-byte structs in RAM:
 ```C
 struct mk64_surface_map_ram {
 	uint8_t  flags; //byte 0x00
-		//bit 7: 1 = only tangible if landed on, not if driven onto? very weird. game crashes sometimes when playing with this.
+		//bit 7: 1 = only tangible if landed on, not if driven onto?
+		//       very weird. game crashes sometimes when playing with this.
 		//bit 6: 1 = Lakitu can drop you here (XXX verify)
 		//bit 4: 1 = out of bounds
 		//bit 3: 1 = player tumbles upon contact (may fall right through)
 	uint8_t  area;
 	uint8_t  alt_type; //byte 0x02
-		//usually 0. Code at 0x802AFF84 copies this value to 0x800F6B4C, which stores the surface type player 1 is currently on (0 meaning none, i.e. airborne).
+		//usually 0. Code at 0x802AFF84 copies this value to 0x800F6B4C, which
+		//stores the surface type player 1 is currently on (0 meaning none, i.e.
+		//airborne).
 	uint8_t  type;
 	int16_t  vtx3[3]; //X, Y, Z of poly's third vertex
 	int16_t  vtx2[3]; //X, Y, Z of poly's second vertex
@@ -109,11 +112,18 @@ struct mk64_surface_map_ram {
 		//unsure why this exists along with a copy of two of the vertices.
 		//both are involved in hit detection.
 	float    height;
-		//normally 0; read at 0x802AB1A4. this value is added to the height Lakitu drops you at. changing it seems to make the surface intangible.
+		//normally 0; read at 0x802AB1A4. this value is added to the height Lakitu
+		//drops you at. changing it seems to make the surface intangible.
 	float    gravity;
-		//normally 1. The height Lakitu drops you off at is divided by this value (before adding the value at 0x1C), although if set to zero, he just tries to drop you at about the height of the finish line banner. Changing it has various unusual effects, making the polygon intangible or significantly reducing the gravity above it, probably depending on its Y position.
+		//normally 1. The height Lakitu drops you off at is divided by this value
+		//(before adding the value at 0x1C), although if set to zero, he just tries
+		//to drop you at about the height of the finish line banner. Changing it
+		//has various unusual effects, making the polygon intangible or
+		//significantly reducing the gravity above it, probably depending on its Y
+		//position.
 	float    rotation; //normally ~-0.001. no idea what this actually is.
-	float    height2; //changes Y position of all vertices (but not graphics or Lakitu drop position). Normally set to (track_height * -1) + about 6.
+	float    height2; //changes Y position of all vertices (but not graphics or
+		//Lakitu drop position). Normally set to (track_height * -1) + about 6.
 };
 ```
 
