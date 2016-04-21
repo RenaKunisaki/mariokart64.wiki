@@ -1,4 +1,4 @@
-These are all known instructions interpreted by the [F3DEX] program. Many are not well understood. Much of this information is accumulated from various sources over the years. These names are probably not what most other sources use either.
+These are all known instructions interpreted by the [[F3DEX]] program. Many are not well understood. Much of this information is accumulated from various sources over the years. These names are probably not what most other sources use either.
 
 Every instruction is 8 bytes; the first specifying the instruction itself, and the others being used/ignored depending on the instruction. Every instruction must be at an 8-byte-aligned RAM address.
 
