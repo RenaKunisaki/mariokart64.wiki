@@ -52,7 +52,7 @@ This file is *not* compressed, and contains the list of texture files used by th
 This is `0x0F000000` in all tracks. Changing it to `0x0F000004` corrupts the track vertices. Most likely, this points to a buffer where the segment 4 and 7 data can be copied from ROM. (Since ROM access is slow, all files are copied into RAM using fast DMA before being decompressed.)
 
 ## Segment 7
-This file is compressed using a [custom format](Compressed Display Lists) that seems to be only used by this game. The file is located immediately after the compressed segment 4 file. The `seg7_ptr` field specifies the RSP address where this file begins (after being copied along with segment 4). No idea why they've done it this way.
+This file is compressed using a [[custom format|Compressed Display Lists]] that seems to be only used by this game. The file is located immediately after the compressed segment 4 file. The `seg7_ptr` field specifies the RSP address where this file begins (after being copied along with segment 4). No idea why they've done it this way.
 
 ## Flag
 No idea what this is for. It's set to 1 in Choco Mountain and Banshee Boardwalk, and 0 in all other tracks. (Possibly relates to fog?)
