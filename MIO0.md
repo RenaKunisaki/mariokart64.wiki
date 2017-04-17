@@ -18,19 +18,19 @@ struct mio0_header {
 
 Immediately after the header is the compression bitmap, which tells whether to read from `compOffs` or `rawOffs`.
 
-#Decompression
+# Decompression
 ```C
 void* mio0_decompress(const uint8_t *input) {
   mio0_header *header = (mio0_header*)input;
   uint8_t *output = (uint8_t*)malloc(header->rawSize);
-  
+
   uint32_t nBytesOutput = 0;
   uint32_t compOffs     = header->compOffs;
   uint32_t rawOffs      = header->rawOffs;
   uint32_t mapOffs      = 0x10;
   uint8_t  mapMask      = 0x80;
   uint32_t outOffs      = 0;
-  
+
   while(nBytesOutput < header->rawSize) {
     uint8_t rawFlag = input[mapOffs] & mapMask;
     if(rawFlag) {
@@ -44,7 +44,7 @@ void* mio0_decompress(const uint8_t *input) {
       compOffs += 2;
       int len  = (comp >> 12) + 3;
       int offs = (comp & 0x0FFF) + 1;
-      
+
       //copy `len` bytes from `output[outOffs - offs]` to output
       assert(outOffs - offs >= 0); //do not underrun buffer
       while(len >= 0 && nBytesOutput < header->rawSize) {
@@ -61,7 +61,7 @@ void* mio0_decompress(const uint8_t *input) {
       assert(mapOffs < header->rawOffs);
     }
   }
-  
+
   return output;
 }
 ```
