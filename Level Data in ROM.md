@@ -1,4 +1,4 @@
-Mario Kart's levels are stored as several files, most compressed with [[MIO0]]. These files are decompressed into [RSP segments](F3DEX#Memory Segmentation). There is no "filesystem"; files are referenced by their offset in the ROM.
+Mario Kart's levels are stored as several files, most compressed with [[MIO0]]. These files are decompressed into [[RSP segments|F3DEX#Memory Segmentation]]. There is no "filesystem"; files are referenced by their offset in the ROM.
 
 # Track Order
 The tracks' internal order is:
