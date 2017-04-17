@@ -31,7 +31,7 @@ struct mk64_3dpoint {
 ```
 The path ends when `X == 0x8000`. If `Y == 0x8000 && Z == 0x8000`, the set ends, otherwise, another path begins.
 
-Each set contains at least two paths. The first has few points (usually fewer than 100), with `Y == 0 && unknown == 0`. The second has many points, laid directly on the track, with `unknown` gradually increasing, roughly correlated with the [area ID](Surface Map#structure). The second seems to be used for tracking each player's progress in the race.
+Each set contains at least two paths. The first has few points (usually fewer than 100), with `Y == 0 && unknown == 0`. The second has many points, laid directly on the track, with `unknown` gradually increasing, roughly correlated with the [[area ID|Surface Map#structure]]. The second seems to be used for tracking each player's progress in the race.
 
 The AI players follow these paths (XXX which ones?) automatically while off-screen, and will teleport back to them if they stray too far.
 
@@ -45,7 +45,7 @@ Some tracks have more than two paths:
 * Yoshi Valley has four, defining various routes
 	* The extra paths' `unknown` values are 4 and 7 for all points
 * Kalimari Desert has a path for the train to follow
-  * The train tunnel shortcut suggests that the game might also consider this path a valid route for the race?
+  * A player can follow this path and complete a lap, but only while using a star. The game won't count the lap otherwise. XXX find the code that does this.
 * DK's Jungle Parkway has a path for the boat to follow
 
 At ROM address `0xDD380` is a table with 4 entries per course, containing the RSP addresses of each path. Unused entries are set to `0x800DC778` (which is not an RSP address); at this RAM address is `0x8000 0x0000 0x0000 0x0000`, which marks the end of a path, but should be immediately followed by another path. This table doesn't seem to be used at all? (XXX)

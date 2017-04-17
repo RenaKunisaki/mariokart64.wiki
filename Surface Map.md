@@ -48,7 +48,7 @@ This routine will parse a maximum of 8191 instructions before returning.
 
 Hit detection is not performed for AI players considered to be off-screen. (In some cases, players who are far from the camera but still visible are considered off-screen. Given the quality of 1996 TVs, this wasn't really a big deal.)
 
-`area` specifies which index in the [display list table](Track Rendering#Display List Table) to render when driving on this polygon. If this is `0xFF`, the game will continue using the previous area index.
+`area` specifies which index in the [[display list table|Track Rendering#Display List Table]] to render when driving on this polygon. If this is `0xFF`, the game will continue using the previous area index.
 
 `flags` only appears to have the upper 3 bits used (unless some other routine looks at the other bits):
 * Bit 15: unknown, used for a few surfaces:
