@@ -2,9 +2,9 @@ These are all known instructions interpreted by the [[F3DEX]] program. Many are 
 
 Every instruction (except `0xE4`) is 8 bytes; the first specifying the instruction itself, and the others being used/ignored depending on the instruction. Every instruction must be at an 8-byte-aligned RAM address.
 
-##`0x00`: NOP: does nothing.
+## `0x00`: NOP: does nothing.
 
-##`0x01`: Matrix: Set or multiply a matrix.
+## `0x01`: Matrix: Set or multiply a matrix.
 ```C
 struct f3dex_matrix {
 	uint8_t  opcode;     // 0x01
@@ -189,7 +189,7 @@ struct f3dex_settile { //byte  bits    comment
 	uint8_t  format : 4; // 1  xxxx....
 	uint8_t  size   : 2; // 1  ....xx..
 	uint8_t  line   : 2; // 1  ......xx
-	
+
 	uint16_t tmem;       // 2  xxxxxxxx
 	                     // 3  xxxxxxxx
 	uint8_t  unused : 5; // 4  xxxxx...
