@@ -15,6 +15,8 @@ This wiki documents the inner workings of Mario Kart 64 and how to extract, rend
 * [[Cup Order]]: how the tracks are ordered in-game.
 * [[Gameshark Codes]] and [[ROM Patches]] that can be useful while hacking.
 * How the [[Sky]] color is defined.
+* The game's CPU [[Threads]].
+* How to display the [[Crash Screen]].
 
 # Credits
 * Most of this information was reverse-engineered by myself over the years.
