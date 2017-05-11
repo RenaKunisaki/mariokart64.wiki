@@ -60,7 +60,7 @@ Hold B and press L to advance one frame while the game is paused. Does not requi
 ```
 These codes used together allow to load a specific track by just mashing A from power-on. (by unknown)
 
-Refer to [[https://github.com/RenaKunisaki/mariokart64/wiki/Level-Data-in-ROM#track-order Track Order]] for `xx` values.
+Refer to [[https://github.com/RenaKunisaki/mariokart64/wiki/Level-Data-in-ROM#track-order|Track Order]] for `xx` values.
 
 ## Climb Any Hill
 ```
