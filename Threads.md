@@ -33,6 +33,5 @@ The following Gameshark codes will enable a resource meter at the bottom of the 
 
 [[https://github.com/RenaKunisaki/mariokart64/wiki/debug-cpu-bars.png|alt=Debug CPU Meter]]
 
-The top row has three parts, each showing the CPU time used by a thread - red for the video thread, yellow for the audio thread, and orange for the game logic thread.
-The second row is usually invisible; it appears when the game is lagging behind, and shows either CPU overtime or dropped frames. (XXX which?)
+This draws two colored bars, each with three parts: red for the video thread, yellow for the audio thread, and orange for the game logic thread. They show the CPU time used by each thread on the current and previous frame. (XXX which is which?) They may not display properly in some emulators.
 The third row is a scale, showing the 25%, 50%, 75% and 100% CPU usage intervals.
