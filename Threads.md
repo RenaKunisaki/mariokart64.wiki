@@ -31,6 +31,8 @@ The following Gameshark codes will enable a resource meter at the bottom of the 
     810DC520 0001 (enable debug mode)
     810DC662 0001 (enable resource meters, requires debug mode)
 
+[[https://github.com/RenaKunisaki/mariokart64/wiki/debug-cpu-bars.png|alt=Debug CPU Meter]]
+
 The top row has three parts, each showing the CPU time used by a thread - red for the video thread, yellow for the audio thread, and orange for the game logic thread.
 The second row is usually invisible; it appears when the game is lagging behind, and shows either CPU overtime or dropped frames. (XXX which?)
 The third row is a scale, showing the 25%, 50%, 75% and 100% CPU usage intervals.
