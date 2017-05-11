@@ -25,3 +25,12 @@ Each thread's entry point is a function which accepts a single `void*` parameter
 `0x800EB3B0` is the pointer to the currently executing `OSThread`.
 
 `0x800EB3A8` is a few pointers to `OSThread`s, which might be the schedule queue. Sometimes `0x800EB3A0` appears here too, but there doesn't appear to be a valid thread here.
+
+# Debug Display
+The following Gameshark codes will enable a resource meter at the bottom of the screen:
+    810DC520 0001 (enable debug mode)
+    810DC662 0001 (enable resource meters, requires debug mode)
+
+The top row has three parts, each showing the CPU time used by a thread - red for the video thread, yellow for the audio thread, and orange for the game logic thread.
+The second row is usually invisible; it appears when the game is lagging behind, and shows either CPU overtime or dropped frames. (XXX which?)
+The third row is a scale, showing the 25%, 50%, 75% and 100% CPU usage intervals.
