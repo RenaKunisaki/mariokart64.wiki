@@ -56,7 +56,7 @@ Hold B and press L to advance one frame while the game is paused. Does not requi
 ```
 800E86AC 0001  ; force select Time Trials
 800E86A8 0002  ; force play as Yoshi
-800DC5A1 00xx  ; force play on track xx
+800DC5A1 00xx  ; force play on [[https://github.com/RenaKunisaki/mariokart64/wiki/Level-Data-in-ROM#track-order|track xx]]
 ```
 These codes used together allow to load a specific track by just mashing A from power-on. (by unknown)
 
