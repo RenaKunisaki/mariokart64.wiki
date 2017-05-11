@@ -28,10 +28,12 @@ Each thread's entry point is a function which accepts a single `void*` parameter
 
 # Debug Display
 The following Gameshark codes will enable a resource meter at the bottom of the screen:
-    810DC520 0001 (enable debug mode)
-    810DC662 0001 (enable resource meters, requires debug mode)
+
+* 810DC520 0001 (enable debug mode)
+* 810DC662 0001 (enable resource meters, requires debug mode)
 
 [[https://github.com/RenaKunisaki/mariokart64/wiki/debug-cpu-bars.png|alt=Debug CPU Meter]]
 
 This draws two colored bars, each with three parts: red for the video thread, yellow for the audio thread, and orange for the game logic thread. They show the CPU time used by each thread on the current and previous frame. (XXX which is which?) They may not display properly in some emulators.
+
 The third row is a scale, showing the 25%, 50%, 75% and 100% CPU usage intervals.
