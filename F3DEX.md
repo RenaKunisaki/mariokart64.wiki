@@ -3,7 +3,7 @@ Mario Kart 64 uses the F3DEX RSP microcode program. This is the successor to the
 # What!?
 * RSP is the "Reality Signal Processor", the Nintendo 64's graphic processor (GPU). Unlike many consoles, the N64 has a programmable GPU that works more like a coprocessor.
   * RSP is made up of two parts: RCP (Reality CoProcessor) and RDP (Reality Data Processor), but this isn't usually relevant except that you may see those terms in some games' debug screens.
-	* "Reality" comes from N64's code name, "Project Dream".
+	* "Reality" comes from N64's code name, "Project Reality".
 	* The RSP does, however, have a highly parallel design suitable for 3D graphic rendering, unlike most CPUs.
 * Microcode is the program running on the RSP. It's responsible for actually drawing the graphics on the screen.
   * In most first-party N64 games (Mario Kart included), the game writes high-level commands into a buffer, and the RSP reads from that buffer. The commands tell it how to render the current frame.
