@@ -11,7 +11,7 @@ This list lists the location of each track's initialization routine in RAM, and 
 | **0x01 Choco Mountain** | 0x8029DC88 |
 | Item Boxes     | 0x7250 |
 | Falling Rocks  | 0x7230 |
-| Unknown        | 0x4480 |
+| 2D Path        | 0x4480 |
 | **0x02 Bowser's Castle** | 0x8029DCA8 |
 | Trees          | 0x9290 |
 | Item Boxes     | 0x9370 |
@@ -23,16 +23,16 @@ This list lists the location of each track's initialization routine in RAM, and 
 | **0x05 Frappe Snowland** | 0x8029DD40 |
 | Trees          | 0x7718 |
 | Item Boxes     | 0x7810 |
-| Unknown        | 0x34A0 |
+| 2D Path        | 0x34A0 |
 | **0x06 Koopa Troopa Beach** | 0x8029DD60 |
 | Item Boxes     | 0x18E78 |
 | Palm Trees     | 0x18F70 |
-| Unknown        | 0xADE0 |
+| 2D Path        | 0xADE0 |
 | **0x07 Royal Raceway** | 0x8029DDA8 |
 | Trees          | 0xDA78 |
 | Item Boxes     | 0xDB80 |
 | Piranha Plants | 0xD9F0 |
-| Unknown        | 0xB5B8 |
+| 2D Path        | 0xB5B8 |
 | **0x08 Luigi Raceway** | 0x8029DDD4 |
 | Trees          | 0xFE80 |
 | Item Boxes     | 0xFDE8 |
@@ -43,10 +43,10 @@ This list lists the location of each track's initialization routine in RAM, and 
 | Item Boxes     | 0x23AE0 |
 | **0x0B Kalimari Desert** | 0x8029DE3C |
 | Trees          | 0x22F08 |
-| Item Boxes     | 0x22E8 |
+| Item Boxes     | 0x22E88 |
 | **0x0C Sherbet Land** | 0x8029DFD4 |
-| Trees          | 0x9B80 |
-| Unknown        | 0x4BF8 |
+| Item Boxes     | 0x9B80 |
+| 2D Path        | 0x4BF8 |
 | **0x0D Rainbow Road** | 0x8029DFE8 |
 | Item Boxes     | 0x16338 |
 | **0x0E Wario Stadium** | 0x8029DFFC |
@@ -70,7 +70,7 @@ The initialization routine calls the following routine to load the objects, with
 * `0x8029CD80`: Palm trees (Koopa Beach)
 * `0x8029D018`: Falling rocks (Choco Mountain)
 
-Trees (except palm trees), bushes, and cacti are all the same object with different graphics. Special item boxes (rigged to always give a blue shell) aren't handled here.
+Trees (except palm trees), bushes, and cacti are all the same object with different graphics. Special item boxes (rigged to always give a blue shell) aren't handled here. 2D paths are used for the overview map. (XXX why don't all tracks have them? Maybe there's another function?)
 
 The tracks' initialization routines also load some other objects:
 * Yoshi Valley calls `0x802B529C` to load the giant egg
